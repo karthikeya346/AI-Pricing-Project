@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Pricing Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>AI Pricing System</h2>
+    <div class="nav-right">
+        <span id="welcomeText"></span>
+        <button onclick="loadData()">Refresh</button>
+        <button onclick="logoutAdmin()">Logout</button>
+    </div>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Products</h3>
+        <p id="totalProducts">0</p>
+    </div>
+    <div class="card">
+        <h3>High Demand</h3>
+        <p id="highDemand">0</p>
+    </div>
+    <div class="card">
+        <h3>Low Demand</h3>
+        <p id="lowDemand">0</p>
+    </div>
+</div>
+
+<div class="management-grid">
+    <div class="form-section">
+        <h3>Add New Product</h3>
+
+        <input type="text" id="pname" placeholder="Product Name">
+        <input type="text" id="brand" placeholder="Brand">
+        <input type="number" id="category" placeholder="Category ID">
+        <input type="number" id="base_price" placeholder="Base Price">
+        <input type="number" id="current_price" placeholder="Current Price">
+        <input type="number" id="cost_price" placeholder="Cost Price">
+        <input type="number" id="stock_available" placeholder="Initial Stock">
+        <input type="number" id="reorder_level" placeholder="Reorder Level">
+
+        <button onclick="addProduct()">Add Product</button>
+        <p id="productMessage"></p>
+    </div>
+
+    <div class="form-section">
+        <h3>Update Stock</h3>
+
+        <input type="number" id="pid" placeholder="Product ID">
+        <input type="number" id="stock" placeholder="New Stock">
+
+        <button onclick="updateStock()">Update Stock</button>
+        <p id="stockMessage"></p>
+    </div>
+
+    <div class="form-section">
+        <h3>Add Competitor Price</h3>
+
+        <input type="number" id="comp_product_id" placeholder="Product ID">
+        <input type="text" id="competitor_name" placeholder="Competitor Name">
+        <input type="number" id="competitor_price" placeholder="Competitor Price">
+
+        <button onclick="addCompetitorPrice()">Add Competitor Price</button>
+        <p id="competitorMessage"></p>
+    </div>
+</div>
+
+<div class="table-container">
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product</th>
+                <th>Brand</th>
+                <th>Stock</th>
+                <th>Demand</th>
+                <th>Current Price</th>
+                <th>Competitor</th>
+                <th>Recommended</th>
+                <th>Reason</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
